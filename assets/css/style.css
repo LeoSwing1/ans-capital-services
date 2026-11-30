@@ -2833,3 +2833,22 @@ select option:disabled{color:#A99D91}
 @media (prefers-reduced-motion:reduce){
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
+
+/* ── fallback faces, metric-matched ───────────────────────────────────
+   While the webfont is still on its way — or, with display=optional, for
+   the whole of a slow first visit — text is drawn in these instead. The
+   overrides line their metrics up with the real faces so the switch moves
+   nothing on the page and the layout never shifts. */
+@font-face{
+  font-family:'Outfit fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');
+  size-adjust:97%;ascent-override:95%;descent-override:24%;line-gap-override:0%
+}
+@font-face{
+  font-family:'Inter fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans');
+  size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%
+}
+:root{
+  --display:'Outfit','Outfit fallback',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --sans:'Inter','Inter fallback','Noto Sans Devanagari',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --accent:'Instrument Serif',Georgia,'Times New Roman',serif;
+}

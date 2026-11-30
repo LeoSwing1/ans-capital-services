@@ -52,9 +52,19 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"></noscript>
+<!-- Two families, and display=optional rather than swap.
+     With swap the headline paints in the fallback, then repaints when the
+     webfont lands — and Chrome records Largest Contentful Paint at that
+     second paint, which on a throttled phone arrived around four seconds.
+     optional gives the font a 100 ms window; miss it and this load keeps the
+     fallback, so the largest paint is the first one. The font is cached by
+     the next page view, where it shows normally. The fallback faces below are
+     metric-matched, so neither choice moves the layout.
+     Devanagari and the serif accent are not needed to render this page, so
+     they are fetched later, out of the critical path. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional"></noscript>
 <link rel="stylesheet" href="assets/css/style.min.css">
 
 <!-- ===== Consent Mode v2 — defaults set before any Google tag loads =====
@@ -297,7 +307,7 @@ gtag('set','url_passthrough',true);
 
 <!-- ================= TRUST INTRODUCTION (spec §5) ================= -->
 <section class="sec" id="approach">
-  <div class="deco" aria-hidden="true"><svg class="dc dc-tr" style="--s:430px;--o:0.055" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg><svg class="dc dc-bl" style="--s:200px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d15579" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="currentColor"/></pattern></defs><rect width="120" height="120" fill="url(#d15579)"/></svg></div><span class="orb orb-tr orb-gold" style="--s:560px" aria-hidden="true"></span>
+  <div class="deco" aria-hidden="true"><svg class="dc dc-tr" style="--s:430px;--o:0.055" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg><svg class="dc dc-bl" style="--s:200px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d86301" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="currentColor"/></pattern></defs><rect width="120" height="120" fill="url(#d86301)"/></svg></div><span class="orb orb-tr orb-gold" style="--s:560px" aria-hidden="true"></span>
   <div class="wrap">
     <div class="split-wide" style="margin-bottom:3.2rem;align-items:end">
       <div data-rv="l">
@@ -424,7 +434,7 @@ gtag('set','url_passthrough',true);
 
 <!-- ================= EMI CALCULATOR (spec §7) ================= -->
 <section class="sec wash" id="emi">
-  <div class="deco" aria-hidden="true"><svg class="dc dc-tl" style="--s:420px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="52" fill="currentColor" opacity=".1"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/></svg><svg class="dc dc-br" style="--s:340px;--o:0.04" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d45628" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="120" height="120" fill="url(#d45628)"/></svg></div><span class="orb orb-br orb-gold" style="--s:620px" aria-hidden="true"></span>
+  <div class="deco" aria-hidden="true"><svg class="dc dc-tl" style="--s:420px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="52" fill="currentColor" opacity=".1"/><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".55"/><circle cx="60" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".4"/></svg><svg class="dc dc-br" style="--s:340px;--o:0.04" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d19662" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="120" height="120" fill="url(#d19662)"/></svg></div><span class="orb orb-br orb-gold" style="--s:620px" aria-hidden="true"></span>
   <div class="wrap">
     <div class="center" data-rv style="max-width:620px;margin-inline:auto;margin-bottom:3rem">
       <span class="eyebrow c" data-n="04">Plan before you borrow</span>
@@ -502,7 +512,7 @@ gtag('set','url_passthrough',true);
 
 <!-- ================= LANGUAGE ================= -->
 <section class="sec">
-  <div class="deco" aria-hidden="true"><svg class="dc dc-tr" style="--s:400px;--o:0.055" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M6 60a54 54 0 1 1 108 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 60a40 40 0 0 1 80 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg><svg class="dc dc-bl" style="--s:220px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d93720" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="currentColor"/></pattern></defs><rect width="120" height="120" fill="url(#d93720)"/></svg></div>
+  <div class="deco" aria-hidden="true"><svg class="dc dc-tr" style="--s:400px;--o:0.055" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M6 60a54 54 0 1 1 108 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 60a40 40 0 0 1 80 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg><svg class="dc dc-bl" style="--s:220px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d27102" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="currentColor"/></pattern></defs><rect width="120" height="120" fill="url(#d27102)"/></svg></div>
   <div class="wrap">
     <div class="split-flip">
       <div data-rv="l">
@@ -565,7 +575,7 @@ gtag('set','url_passthrough',true);
 
 
 <section class="sec" id="promise">
-  <div class="deco" aria-hidden="true"><svg class="dc dc-tr" style="--s:420px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg><svg class="dc dc-bl" style="--s:200px;--o:0.045" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d15579" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="currentColor"/></pattern></defs><rect width="120" height="120" fill="url(#d15579)"/></svg></div>
+  <div class="deco" aria-hidden="true"><svg class="dc dc-tr" style="--s:420px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="60" cy="60" r="36" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg><svg class="dc dc-bl" style="--s:200px;--o:0.045" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d86301" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.7" fill="currentColor"/></pattern></defs><rect width="120" height="120" fill="url(#d86301)"/></svg></div>
   <div class="wrap">
     <div class="ring-grid">
       <div data-rv="l">
@@ -710,7 +720,7 @@ gtag('set','url_passthrough',true);
 </section>
 
 <section class="sec dark" style="padding-block:clamp(3.5rem,6vw,5.5rem)">
-  <div class="deco" aria-hidden="true"><svg class="dc dc-tl" style="--s:520px;--o:0.12" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M6 60a54 54 0 1 1 108 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 60a40 40 0 0 1 80 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg><svg class="dc dc-br" style="--s:360px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d71736" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="120" height="120" fill="url(#d71736)"/></svg></div><span class="orb orb-tl orb-gold" style="--s:640px" aria-hidden="true"></span><span class="orb orb-br orb-navy" style="--s:560px" aria-hidden="true"></span>
+  <div class="deco" aria-hidden="true"><svg class="dc dc-tl" style="--s:520px;--o:0.12" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M6 60a54 54 0 1 1 108 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20 60a40 40 0 0 1 80 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></svg><svg class="dc dc-br" style="--s:360px;--o:0.05" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><pattern id="d64937" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="120" height="120" fill="url(#d64937)"/></svg></div><span class="orb orb-tl orb-gold" style="--s:640px" aria-hidden="true"></span><span class="orb orb-br orb-navy" style="--s:560px" aria-hidden="true"></span>
   <div class="wrap">
     <div class="split" style="align-items:center">
       <div data-rv="l">

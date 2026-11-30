@@ -491,8 +491,38 @@
   /* ---------------- site language: auto-detect + manual toggle --------------- */
   var LKEY = 'ans_lang', LSET = 'ans_lang_set';
 
+
+  /* Fonts that are not needed to render the page in English: the Devanagari
+     face is fetched the moment someone switches to Hindi, and the serif
+     accent once the page has gone quiet. Neither is in the way of the first
+     paint, which is where the cost used to land. */
+  var fontsAdded = {};
+  function loadFont(spec) {
+    if (fontsAdded[spec]) return;
+    fontsAdded[spec] = 1;
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=' + spec + '&display=swap';
+    document.head.appendChild(l);
+  }
+  function idleFonts() {
+    loadFont('Instrument+Serif:ital@0;1');
+    if (document.documentElement.lang === 'hi-IN')
+      loadFont('Noto+Sans+Devanagari:wght@400;500;600;700');
+  }
+  /* well clear of the largest paint — this face decorates two lines of copy */
+  function queueIdleFonts() {
+    setTimeout(function () {
+      window.requestIdleCallback ? requestIdleCallback(idleFonts, { timeout: 6000 })
+                                 : idleFonts();
+    }, 2500);
+  }
+  if (document.readyState === 'complete') queueIdleFonts();
+  else addEventListener('load', queueIdleFonts);
+
   function applyLang(l, fromUser) {
     document.documentElement.lang = l === 'hi' ? 'hi-IN' : 'en-IN';
+    if (l === 'hi') loadFont('Noto+Sans+Devanagari:wght@400;500;600;700');
     document.documentElement.setAttribute('data-lang', l);
     document.querySelectorAll('[data-hi]').forEach(function (n) {
       if (n.dataset.en === undefined) n.dataset.en = n.innerHTML;

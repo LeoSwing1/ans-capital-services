@@ -165,9 +165,19 @@ def head(title, desc, path, keywords="", schema="", og_type="website"):
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"></noscript>
+<!-- Two families, and display=optional rather than swap.
+     With swap the headline paints in the fallback, then repaints when the
+     webfont lands — and Chrome records Largest Contentful Paint at that
+     second paint, which on a throttled phone arrived around four seconds.
+     optional gives the font a 100 ms window; miss it and this load keeps the
+     fallback, so the largest paint is the first one. The font is cached by
+     the next page view, where it shows normally. The fallback faces below are
+     metric-matched, so neither choice moves the layout.
+     Devanagari and the serif accent are not needed to render this page, so
+     they are fetched later, out of the critical path. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=optional"></noscript>
 <link rel="stylesheet" href="assets/css/style.min.css">
 
 <!-- ===== Consent Mode v2 — defaults set before any Google tag loads =====
