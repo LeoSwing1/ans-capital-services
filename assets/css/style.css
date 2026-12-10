@@ -2852,3 +2852,14 @@ select option:disabled{color:#A99D91}
   --sans:'Inter','Inter fallback','Noto Sans Devanagari',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --accent:'Instrument Serif',Georgia,'Times New Roman',serif;
 }
+
+/* ── the hero headline must never outgrow the window ──────────────────
+   `white-space:nowrap` on the gold line kept "7.35%* p.a." together, but it
+   also made the whole phrase unbreakable: at some widths the line grew past
+   the viewport, the page gained a sideways scroll, and the headline read as
+   cut off at both ends. A non-breaking space inside the figure does the one
+   job that was wanted; the line wraps like any other. min-width:0 lets the
+   flex child shrink instead of forcing the overflow. */
+.hero h1 em,.hero-h em{white-space:normal}
+.hero>*,.hero-in,.hero-in .wrap,.hero-h{min-width:0;max-width:100%}
+.hero-h{overflow-wrap:break-word}

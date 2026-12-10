@@ -100,10 +100,10 @@ BODY = f"""
   <canvas class="hero-rupees" data-herorupees aria-hidden="true"></canvas>
   <div class="hero-in">
     <div class="wrap">
-      <h1 class="hero-h" data-hi="एक बातचीत।<br>छह रिजेक्शन नहीं।<br><em>होम लोन 7.35%* सालाना से।</em>">
+      <h1 class="hero-h" data-hi="एक बातचीत।<br>छह रिजेक्शन नहीं।<br><em>होम लोन 7.35%*&nbsp;सालाना से।</em>">
         One conversation.<br>
         Not six rejections.<br>
-        <em>Home loans from 7.35%* p.a.</em>
+        <em>Home loans from 7.35%*&nbsp;p.a.</em>
       </h1>
 
       <p class="hero-sub" data-hi="हर आवेदन आपकी क्रेडिट रिपोर्ट पर दर्ज होता है। हम पहले यह तय करते हैं कि कौन सा बैंक आपकी प्रोफ़ाइल पर हाँ कहेगा — फिर एक ही जगह आवेदन करते हैं।">

@@ -175,14 +175,20 @@
 
     function show(n) {
       var it = items[n];
+      /* the product name fades out and back; the figures beneath it belong to
+         the same product, so they change on the same beat rather than 180 ms
+         early, which briefly showed one loan's name over another's numbers */
       nameEl.style.opacity = 0;
-      setTimeout(function () { nameEl.textContent = it[0]; nameEl.style.opacity = 1; }, 180);
+      setTimeout(function () {
+        nameEl.textContent = it[0];
+        nameEl.style.opacity = 1;
+        if (emiEl) emiEl.textContent = inr(emiOf(it[2], it[1], it[3])) + '/mo';
+        if (onEl)  onEl.textContent  = 'on ' + inr(it[2]) + ' \u00B7 ' + (it[3] / 12) + ' yrs';
+      }, 180);
       var p = pct(it[1]);
       fill.style.width = p + '%';
       knob.style.left = p + '%';
       if (reduce) valEl.textContent = it[1].toFixed(2); else countTo(it[1]);
-      if (emiEl) emiEl.textContent = inr(emiOf(it[2], it[1], it[3])) + '/mo';
-      if (onEl)  onEl.textContent  = 'on ' + inr(it[2]) + ' \u00B7 ' + (it[3] / 12) + ' yrs';
     }
 
     function run() {
