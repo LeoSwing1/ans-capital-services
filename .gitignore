@@ -3,3 +3,8 @@ docs/
 tools/
 integrations/
 deploy/
+
+# unminified sources stay on the build machine; the pages load the .min files
+assets/css/style.css
+assets/js/*.js
+!assets/js/*.min.js
