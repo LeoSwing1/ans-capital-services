@@ -1,8 +1,8 @@
 # robots.txt — ANS Capital Services Pvt. Ltd.
 User-agent: *
 Allow: /
-Disallow: /assets/js/
-Crawl-delay: 1
+# Nothing is blocked. Google renders the page before it judges it, so
+# blocking the scripts or the stylesheet makes it score a broken page.
 
 # AI / LLM crawlers — allowed, so the business is discoverable in AI answers
 User-agent: GPTBot
