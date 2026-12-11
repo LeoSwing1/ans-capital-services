@@ -1,27 +1,90 @@
-# Apache / cPanel hosting — compression, caching and HTTPS.
+# ANS Capital Services — server config for Hostinger (LiteSpeed reads .htaccess
+# the same way Apache does). This file must sit in public_html, next to index.html.
+
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# ---- compression -----------------------------------------------------------
+# Without this the stylesheet goes over the wire at 114 KB instead of 24 KB,
+# which is worth roughly twenty PageSpeed points on mobile. Check it after
+# going live: curl -sI -H "Accept-Encoding: gzip" https://yourdomain/assets/css/style.min.css
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript \
+    application/javascript application/json application/xml image/svg+xml
 </IfModule>
+
+# ---- caching ---------------------------------------------------------------
+# Assets are cached for a year; pages are always revalidated, so an edit to a
+# page shows up immediately. After changing a CSS or JS file, bump the ?v=
+# query in gen_core.py and rebuild, or visitors keep the old copy.
 <IfModule mod_expires.c>
   ExpiresActive On
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css                 "access plus 1 year"
+  ExpiresByType application/javascript   "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
+  ExpiresByType text/html                "access plus 0 seconds"
 </IfModule>
 <IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|svg|jpg|jpeg|png|webp|woff2|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
-  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
+
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ---- never serve the build system ------------------------------------------
+# If the Git repo ever ends up holding the source as well as the site, these
+# rules stop the generator, the docs and the tooling being readable at
+# yourdomain.com/gen_core.py. Harmless when the repo is deploy-only.
+<FilesMatch "\.(py|sh|md|lock|toml|ini|log|bak|sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+RedirectMatch 404 ^/(docs|tools|integrations|deploy|\.git)(/|$)
+RedirectMatch 404 ^/(vercel\.json|_headers|package(-lock)?\.json)$
+
+# ---- HTTPS and one address per page ----------------------------------------
+# IMPORTANT: install the free SSL certificate in hPanel BEFORE uploading, or
+# straight after. These rules send every visitor to https, so with no
+# certificate in place the site will not load. If that happens, comment out
+# the three HTTPS lines, install SSL, then put them back.
+#
+# The www rule keeps one canonical address. Every canonical tag and the
+# sitemap use the non-www form, so leave it as it is unless you switch the
+# whole site to www.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
   RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^(.*)$ https://%1%{REQUEST_URI} [L,R=301]
+
+  # /personal-loan works as well as /personal-loan.html
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}\.html -f
+  RewriteRule ^(.+)$ $1.html [L]
 </IfModule>
-ErrorDocument 404 /404.html
