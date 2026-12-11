@@ -61,6 +61,17 @@ ErrorDocument 404 /404.html
     Deny from all
   </IfModule>
 </FilesMatch>
+# The lead CSV and the config belong ABOVE public_html and should never be in
+# here at all. If one is ever copied in by accident, it still cannot be read.
+<FilesMatch "^(ans-leads\.csv|ans-config\.php|\.env.*)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
 RedirectMatch 404 ^/(docs|tools|integrations|deploy|\.git)(/|$)
 RedirectMatch 404 ^/(vercel\.json|_headers|package(-lock)?\.json)$
 

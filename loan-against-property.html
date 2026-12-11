@@ -401,7 +401,7 @@ gtag('set','url_passthrough',true);
     <div class="card glass" data-rv style="padding:clamp(1.6rem,3vw,2.6rem)">
 <form class="form" data-enquiry="lap" id="enquiry-lap" novalidate>
   <div class="form-msg ok" data-msg-ok role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Thank you — your enquiry is ready to send.</b><br><span data-msg-ok-text>We have opened WhatsApp with your details filled in. If it did not open, use the Call or Email buttons and we will pick it up from there.</span></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Thank you — your enquiry is ready to send.</b><br><span data-msg-ok-text>We have opened WhatsApp with your details filled in. If it did not open, use the Call or Email buttons and we will pick it up from there.</span><span class="msg-ref" data-msg-ref hidden></span></span>
   </div>
   <div class="form-msg err" data-msg-err role="alert">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span data-msg-err-text>Please check the highlighted fields and try again.</span>
@@ -506,6 +506,11 @@ gtag('set','url_passthrough',true);
 
   <p class="privacy-note">We use these details only to understand your requirement and, with your permission, to submit an application to lending institutions on your behalf. We never ask for OTPs, passwords, card PINs or account numbers. See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="enquiry-consent.html">Enquiry Consent Policy</a>.</p>
 
+  <!-- never shown to a visitor and never filled by one; a bot fills every input it can see,
+       so anything arriving in here is discarded server-side -->
+  <div class="hp" aria-hidden="true"><label for="flaphp">Company website</label>
+    <input id="flaphp" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
+
   <label class="consent"><input type="checkbox" name="consent" required>
     <span>I authorise ANS Capital Services and the lending institutions it approaches on my behalf to contact me by telephone, SMS, WhatsApp or email regarding this enquiry. I understand this consent overrides my DNC/NCPR registration, and that no loan approval is promised. <span class="field-err" style="margin-top:.3rem">Please tick to continue</span></span></label>
 
@@ -556,7 +561,7 @@ gtag('set','url_passthrough',true);
           
 <form class="form" data-enquiry="band" id="enquiry-band" novalidate>
   <div class="form-msg ok" data-msg-ok role="status" aria-live="polite">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Thank you — your enquiry is ready to send.</b><br><span data-msg-ok-text>We have opened WhatsApp with your details filled in. If it did not open, use the Call or Email buttons and we will pick it up from there.</span></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><b>Thank you — your enquiry is ready to send.</b><br><span data-msg-ok-text>We have opened WhatsApp with your details filled in. If it did not open, use the Call or Email buttons and we will pick it up from there.</span><span class="msg-ref" data-msg-ref hidden></span></span>
   </div>
   <div class="form-msg err" data-msg-err role="alert">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span data-msg-err-text>Please check the highlighted fields and try again.</span>
@@ -660,6 +665,11 @@ gtag('set','url_passthrough',true);
     <textarea id="fbandm" name="message" data-label="Message" rows="3" placeholder="Tell us briefly about your requirement, any existing loans, or questions you have"></textarea></div>
 
   <p class="privacy-note">We use these details only to understand your requirement and, with your permission, to submit an application to lending institutions on your behalf. We never ask for OTPs, passwords, card PINs or account numbers. See our <a href="privacy-policy.html">Privacy Policy</a> and <a href="enquiry-consent.html">Enquiry Consent Policy</a>.</p>
+
+  <!-- never shown to a visitor and never filled by one; a bot fills every input it can see,
+       so anything arriving in here is discarded server-side -->
+  <div class="hp" aria-hidden="true"><label for="fbandhp">Company website</label>
+    <input id="fbandhp" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
 
   <label class="consent"><input type="checkbox" name="consent" required>
     <span>I authorise ANS Capital Services and the lending institutions it approaches on my behalf to contact me by telephone, SMS, WhatsApp or email regarding this enquiry. I understand this consent overrides my DNC/NCPR registration, and that no loan approval is promised. <span class="field-err" style="margin-top:.3rem">Please tick to continue</span></span></label>
